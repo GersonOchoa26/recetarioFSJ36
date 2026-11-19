@@ -75,7 +75,7 @@ export function SearchClient() {
           placeholder="Ej. chicken, lasagne, curry…"
           autoComplete="off"
           maxLength={60}
-          className="w-full rounded-full border border-line bg-white py-4 pr-5 pl-13 text-lg shadow-sm outline-none placeholder:text-ink-soft/70 focus:border-terracotta"
+          className="w-full rounded-full border border-line bg-white py-4 pr-5 pl-13 text-lg shadow-sm placeholder:text-ink-soft/70 focus:border-terracotta focus:ring-4 focus:ring-terracotta/15 focus-visible:outline-none"
         />
       </form>
 

@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server";
-import { MealDbError, searchRecipes } from "@/lib/mealdb";
+import { searchRecipes } from "@/lib/mealdb";
 import { fail, ok } from "@/lib/api-response";
 
 /**
@@ -20,8 +20,10 @@ export async function GET(request: NextRequest) {
     const recipes = await searchRecipes(query);
     return ok(recipes);
   } catch (error) {
+    // Nota: los errores que salen de una función con "use cache" se serializan,
+    // así que `instanceof MealDbError` no es fiable aquí. Cualquier fallo al
+    // consultar el servicio externo se reporta como 502 (Bad Gateway).
     console.error("[api/recetas]", error);
-    const status = error instanceof MealDbError ? 502 : 500;
-    return fail("No pudimos consultar las recetas. Intenta de nuevo en un momento.", status);
+    return fail("No pudimos consultar las recetas. Intenta de nuevo en un momento.", 502);
   }
 }
